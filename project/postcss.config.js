@@ -1,15 +1,7 @@
-// export default {
-//   plugins: {
-//     tailwindcss: {},
-//     autoprefixer: {},
-//   },
-// };
-// ...existing code...
-module.exports = {
+export default {
   plugins: {
     '@tailwindcss/nesting': {},
     tailwindcss: {},
     autoprefixer: {},
   },
 };
-// ...existing code...
