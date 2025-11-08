@@ -3,7 +3,7 @@ import PageHeader from '../components/shared/PageHeader';
 import ServiceCard from '../components/shared/ServiceCard';
 import CTASection from '../components/shared/CTASection';
 import Testimonial from '../components/shared/Testimonial';
-import { Camera, Video, DroneIcon as Drone, Film, Users, Building } from 'lucide-react';
+import { Camera, Video, Film, Users, Building } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Studios: React.FC = () => {
@@ -25,7 +25,7 @@ const Studios: React.FC = () => {
     {
       title: 'Drone Coverage',
       description: 'Breathtaking aerial photography and videography that provides unique perspectives for real estate, events, landscapes, and more.',
-      icon: <Drone size={24} />,
+      icon: <Camera size={24} />,
       link: '/studios#drone-coverage',
       id: 'drone-coverage',
     },

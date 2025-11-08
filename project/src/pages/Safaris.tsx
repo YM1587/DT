@@ -182,7 +182,7 @@ const Safaris: React.FC = () => {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {destinations.map((destination, index) => (
+            {destinations.map((destination) => (
               <motion.div 
                 key={destination.name} 
                 variants={itemVariants}

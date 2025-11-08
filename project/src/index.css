@@ -1,80 +1,215 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
 
+/* Define project color tokens used below so we can reference them without Tailwind @apply */
+:root {
+  --dt-studios-600: #1e40af;
+  --dt-studios-700: #1e3a8a;
+  --dt-infinite-600: #059669;
+  --dt-infinite-700: #047857;
+  --dt-safaris-600: #d97706;
+  --dt-safaris-700: #b45309;
+}
+
+/* NOTE: Replaced Tailwind @apply usages with equivalent plain CSS so tools that don't process @apply won't error. */
 @layer base {
   body {
-    @apply font-sans text-gray-800 antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    color: #1f2937; /* approximate text-gray-800 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold leading-tight;
+    font-weight: 600; /* font-semibold */
+    line-height: 1.1; /* leading-tight */
   }
   
   h1 {
-    @apply text-4xl md:text-5xl;
+    font-size: 2.25rem; /* text-4xl */
+    line-height: 2.5rem;
+    @media (min-width: 768px) {
+      font-size: 3rem; /* md:text-5xl */
+      line-height: 1;
+    }
   }
   
   h2 {
-    @apply text-3xl md:text-4xl;
+    font-size: 1.875rem; /* text-3xl */
+    line-height: 2.25rem;
+    @media (min-width: 768px) {
+      font-size: 2.25rem; /* md:text-4xl */
+      line-height: 2.5rem;
+    }
   }
   
   h3 {
-    @apply text-2xl md:text-3xl;
+    font-size: 1.5rem; /* text-2xl */
+    @media (min-width: 768px) {
+        font-size: 1.875rem; /* md:text-3xl */
+    }
   }
   
   h4 {
-    @apply text-xl md:text-2xl;
+    /* @apply text-xl md:text-2xl; */
+    font-size: 1.25rem; /* text-xl */
+    @media (min-width: 768px) {
+        font-size: 1.5rem; /* md:text-2xl */
+    }
   }
   
   h5 {
-    @apply text-lg md:text-xl;
+    font-size: 1.125rem; /* text-lg */
+    line-height: 1.75rem;
+    @media (min-width: 768px) {
+      font-size: 1.25rem; /* md:text-xl */
+      line-height: 1.75rem;
+    }
   }
   
   p {
-    @apply leading-relaxed;
+    line-height: 1.625; /* leading-relaxed */
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem;
+    padding-top: 0.75rem; /* py-3 */
+    padding-bottom: 0.75rem;
+    border-radius: 0.5rem; /* rounded-lg */
+    font-weight: 500; /* font-medium */
+    transition: all 200ms;
+  }
+  .btn:focus {
+    outline: none; /* focus:outline-none */
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.06); /* small focus ring offset */
   }
   
   .btn-primary {
-    @apply bg-gray-900 text-white hover:bg-gray-800 focus:ring-gray-900;
+    background-color: #111827; /* bg-gray-900 */
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background-color: #1f2937; /* hover:bg-gray-800 */
+  }
+  .btn-primary:focus {
+    box-shadow: 0 0 0 4px rgba(17,24,39,0.25); /* focus:ring-gray-900 */
   }
   
   .btn-studios {
-    @apply bg-dt-studios-600 text-white hover:bg-dt-studios-700 focus:ring-dt-studios-600;
+    background-color: var(--dt-studios-600);
+    color: #ffffff;
+  }
+  .btn-studios:hover {
+    background-color: var(--dt-studios-700);
+  }
+  .btn-studios:focus {
+    box-shadow: 0 0 0 4px rgba(30,64,175,0.25);
   }
   
   .btn-infinite {
-    @apply bg-dt-infinite-600 text-white hover:bg-dt-infinite-700 focus:ring-dt-infinite-600;
+    background-color: var(--dt-infinite-600);
+    color: #ffffff;
+  }
+  .btn-infinite:hover {
+    background-color: var(--dt-infinite-700);
+  }
+  .btn-infinite:focus {
+    box-shadow: 0 0 0 4px rgba(5,150,105,0.25);
   }
   
   .btn-safaris {
-    @apply bg-dt-safaris-600 text-white hover:bg-dt-safaris-700 focus:ring-dt-safaris-600;
+    background-color: var(--dt-safaris-600);
+    color: #ffffff;
+  }
+  .btn-safaris:hover {
+    background-color: var(--dt-safaris-700);
+  }
+  .btn-safaris:focus {
+    box-shadow: 0 0 0 4px rgba(217,119,6,0.25);
   }
   
   .btn-outline {
-    @apply bg-transparent border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white focus:ring-gray-900;
+    background-color: transparent;
+    border-width: 2px;
+    border-style: solid;
+    border-color: #111827; /* border-gray-900 */
+    color: #111827;
+  }
+  .btn-outline:hover {
+    background-color: #111827;
+    color: #ffffff;
+  }
+  .btn-outline:focus {
+    box-shadow: 0 0 0 4px rgba(17,24,39,0.25);
   }
   
   .container-custom {
-    @apply container mx-auto px-4 md:px-6 lg:px-8;
+    max-width: 1280px; /* approximate container */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* px-4 */
+    padding-right: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-custom {
+      padding-left: 1.5rem; /* md:px-6 */
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-custom {
+      padding-left: 2rem; /* lg:px-8 */
+      padding-right: 2rem;
+    }
   }
   
   .section {
-    @apply py-12 md:py-16 lg:py-24;
+    padding-top: 3rem; /* py-12 */
+    padding-bottom: 3rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-top: 4rem; /* md:py-16 */
+      padding-bottom: 4rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-top: 6rem; /* lg:py-24 */
+      padding-bottom: 6rem;
+    }
   }
   
   .card {
-    @apply bg-white rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl overflow-hidden;
+    background-color: #ffffff;
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); /* shadow-lg */
+    transition: all 300ms;
+    overflow: hidden;
+  }
+  .card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); /* hover:shadow-xl */
   }
   
   .service-card {
-    @apply flex flex-col h-full bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06); /* shadow-md */
+    transition: all 300ms;
+    overflow: hidden;
+  }
+  .service-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); /* hover:shadow-lg */
   }
 }
 
